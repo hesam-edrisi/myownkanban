@@ -162,30 +162,27 @@ export function restoreIssue(issue: Issue) {
   update((s) => ({ ...s, issues: [issue, ...s.issues].sort((a, b) => b.number - a.number) }))
 }
 
+// The PHP + SQLite backend (host/api/index.php) stores comments for the admin
+// panel. Local state stays the source of truth for the UI; these calls mirror
+// changes to the server and are ignored when it is not reachable.
+function send(path: string, init?: RequestInit) {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') return
+  void fetch(path, { ...init, keepalive: true }).catch(() => {})
+}
+
 export function addComment(number: number, body: string) {
   const c: Comment = { id: uid(), authorId: state.meId, body, createdAt: Date.now() }
+  const issue = state.issues.find((i) => i.number === number)
+  const author = state.members.find((m) => m.id === state.meId)?.name ?? 'You'
   update((s) => ({
     ...s,
     issues: s.issues.map((i) => (i.number === number ? { ...i, comments: [...i.comments, c], updatedAt: c.createdAt } : i)),
   }))
-  // Demo only: the assignee "replies" a moment later so the inbox has
-  // something to show. Delete this block when comments come from a server.
-  const issue = state.issues.find((i) => i.number === number)
-  const replier = issue?.assigneeId && issue.assigneeId !== state.meId ? issue.assigneeId : null
-  if (replier) {
-    window.setTimeout(() => {
-      if (!state.issues.some((i) => i.number === number)) return
-      const reply: Comment = { id: uid(), authorId: replier, body: 'Thanks, taking a look now.', createdAt: Date.now() }
-      update((s) => ({
-        ...s,
-        issues: s.issues.map((i) => (i.number === number ? { ...i, comments: [...i.comments, reply] } : i)),
-        notices: [
-          { id: uid(), issueNumber: number, actorId: replier, kind: 'comment', text: `replied: "${reply.body}"`, createdAt: reply.createdAt, read: false },
-          ...s.notices,
-        ],
-      }))
-    }, 2500)
-  }
+  send('/api/comments', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id: c.id, issueNumber: number, issueTitle: issue?.title ?? '', author, body }),
+  })
 }
 
 export function deleteComment(number: number, id: string) {
@@ -193,6 +190,7 @@ export function deleteComment(number: number, id: string) {
     ...s,
     issues: s.issues.map((i) => (i.number === number ? { ...i, comments: i.comments.filter((c) => c.id !== id) } : i)),
   }))
+  send(`/api/comments/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
 
 export function markNotice(id: string, read: boolean) {

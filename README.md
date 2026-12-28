@@ -10,12 +10,16 @@ Data lives in the browser (`localStorage`), so there is no sign-in or
 database yet. The store is one module, built to be swapped for D1 later (see
 "Move to D1" below).
 
+For a normal PHP host there is also a small PHP + SQLite backend and an admin
+panel under `host/` (see "PHP host" below).
+
 ## Run it
 
 ```sh
 bun install
 bun run dev        # http://localhost:5189 (Vite + the Worker in workerd)
 bun run build      # dist/client (assets) + dist/bug_tracker/index.js (Worker)
+bun run build:host # dist-host/ + hesamkanban-host.zip (static app + PHP + admin)
 bun run typecheck
 ```
 
@@ -52,6 +56,24 @@ opens the command palette. In pickers, type to filter, arrows to move,
 - There are no photos. Avatars are generated SVG (`Avatar.tsx`); to use real
   pictures, add a `photo` field to `Member` in `src/data.ts` and render an
   `<img>` in `Avatar` when it is set.
+
+### PHP host
+
+`host/` holds a PHP 8 + SQLite backend for shared hosts (cPanel / DirectAdmin)
+that cannot run the Cloudflare Worker:
+
+- `api/index.php` — `/api/health`, `/api/subscribe` (saves emails in SQLite),
+  `POST /api/comments` and `DELETE /api/comments/{id}` (comments from the app).
+- `admin/index.php` — admin panel at `/admin/` with a password. The first visit
+  asks you to choose the password (stored as a hash in `data/app.sqlite`).
+  It lists newsletter messages and comments with search, read/unread and delete.
+- `data/` — SQLite file (`app.sqlite`) created on first request; `.htaccess`
+  blocks web access to it.
+- `.htaccess` — serves the SPA and lets `/api/` and `/admin/` pass through.
+
+Run `bun run build:host`: it builds the static frontend to `dist-host/`, copies
+`host/` into it and creates `hesamkanban-host.zip`. Upload the zip to
+`public_html` and extract it there. Needs PHP 8.1+ with `pdo_sqlite` and HTTPS.
 
 ### Move to D1
 

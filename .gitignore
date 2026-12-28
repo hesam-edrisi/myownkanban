@@ -1,5 +1,7 @@
 node_modules
 dist
+dist-host
+hesamkanban-host.zip
 .wrangler
 .dev.vars
 .dev.vars.*

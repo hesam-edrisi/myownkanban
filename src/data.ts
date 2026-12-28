@@ -37,10 +37,10 @@ export const FEATURES = [
 export const CHANGELOG_HEAD = {
   eyebrow: 'Changelog',
   title: 'Shipped recently',
-  subscribe: 'Try the changelog form. This demo does not save addresses or send email.',
+  subscribe: 'Get an email when a new version ships. No spam.',
   placeholder: 'you@company.com',
   button: 'Subscribe',
-  done: 'Demo complete. No subscription was saved.',
+  done: 'Subscribed. You are on the list.',
 }
 
 export const CHANGELOG = [
