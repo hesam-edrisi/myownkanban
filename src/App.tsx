@@ -17,9 +17,9 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (pathname === '/') document.title = 'Triage — Bug tracking for teams that ship fast'
-    else if (pathname === '/styleguide') document.title = 'Style guide · Triage'
-    else if (!pathname.startsWith('/app')) document.title = 'Not found · Triage'
+    if (pathname === '/') document.title = 'hesamkanban — Bug tracking for teams that ship fast'
+    else if (pathname === '/styleguide') document.title = 'Style guide · hesamkanban'
+    else if (!pathname.startsWith('/app')) document.title = 'Not found · hesamkanban'
   }, [pathname])
 
   if (pathname === '/') return <Landing />

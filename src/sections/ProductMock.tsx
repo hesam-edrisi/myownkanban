@@ -51,7 +51,7 @@ export function ProductMock({ className }: { className?: string }) {
   return (
     <figure
       className={cn('overflow-hidden rounded-t-frame border border-b-0 border-line-strong bg-surface', className)}
-      aria-label="Preview of the Triage app: sidebar, issue list and issue details"
+      aria-label="Preview of the hesamkanban app: sidebar, issue list and issue details"
       onPointerEnter={() => setAuto(false)}
       onPointerLeave={() => setAuto(true)}
     >

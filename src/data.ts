@@ -2,7 +2,7 @@
 // starts with. Edit this file first.
 
 export const BRAND = {
-  name: 'Triage',
+  name: 'hesamkanban',
   prefix: 'TRG',
   workspace: 'Acme Engineering',
   tagline: 'Bug tracking for teams that ship fast',
@@ -15,14 +15,14 @@ export const NAV = {
 
 export const HERO = {
   title: ['Bug tracking for teams', 'that ship fast'],
-  body: 'Purpose-built for engineering teams. Triage, track, and resolve issues without slowing down.',
+  body: 'Purpose-built for engineering teams. Track and resolve issues without slowing down.',
   cta: 'Get started free',
 }
 
 export const FEATURES_HEAD = {
   eyebrow: 'Features',
   title: 'Everything between “it broke” and “it shipped”',
-  body: 'Triage is opinionated where it saves you time and out of the way everywhere else.',
+  body: 'hesamkanban is opinionated where it saves you time and out of the way everywhere else.',
 }
 
 export const FEATURES = [
@@ -98,7 +98,7 @@ export const FOOTER = {
     { title: 'App', links: [['Issues', '/app'], ['Board', '/app/board'], ['Insights', '/app/insights'], ['Inbox', '/app/inbox']] },
     { title: 'Resources', links: [['Style guide', '/styleguide'], ['Settings', '/app/settings'], ['Status', '/api/health']] },
   ],
-  legal: '© 2026 Triage, Inc.',
+  legal: '© 2026 hesamkanban',
 } as const
 
 /* ------------------------------------------------------------------ */

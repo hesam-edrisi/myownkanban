@@ -220,7 +220,7 @@ export function StyleGuide() {
       <div className="min-h-dvh bg-bg">
         <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
           <div className="flex h-16 items-center gap-4 px-4 sm:px-9">
-            <Link to="/" aria-label="Triage home" className="py-2">
+            <Link to="/" aria-label="hesamkanban home" className="py-2">
               <Logo />
             </Link>
             <span className="hidden font-mono text-xs text-muted sm:inline">/ style guide</span>
@@ -248,7 +248,7 @@ export function StyleGuide() {
             <div className="py-14">
               <SectionHead
                 eyebrow="Design system"
-                title="Triage style guide"
+                title="hesamkanban style guide"
                 body="Near-black, square-cornered, hairline borders. Tokens live in src/styles.css; components in src/components/. Everything below is rendered by the components the app uses."
               />
             </div>

@@ -33,7 +33,7 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className={cn('flex h-16 items-center justify-between', GUTTER)}>
-        <Link to="/" aria-label="Triage home" className="-ml-1 px-1 py-2">
+        <Link to="/" aria-label="hesamkanban home" className="-ml-1 px-1 py-2">
           <Logo />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-3">

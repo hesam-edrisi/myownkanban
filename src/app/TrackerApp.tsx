@@ -77,7 +77,7 @@ export function TrackerApp() {
   }, [openCreate])
 
   useEffect(() => {
-    document.title = `${pathname === '/app/inbox' ? 'Inbox' : pathname === '/app/insights' ? 'Insights' : pathname === '/app/settings' ? 'Settings' : pathname === '/app/board' ? 'Board' : 'Issues'} · Triage`
+    document.title = `${pathname === '/app/inbox' ? 'Inbox' : pathname === '/app/insights' ? 'Insights' : pathname === '/app/settings' ? 'Settings' : pathname === '/app/board' ? 'Board' : 'Issues'} · hesamkanban`
   }, [pathname])
 
   const ui = useMemo<AppUI>(
